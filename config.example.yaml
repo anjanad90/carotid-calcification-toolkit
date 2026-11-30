@@ -9,8 +9,8 @@
 # the config or anywhere in the code. This repository publishes the pipeline,
 # not a set of settings: a value tuned on one image population is silent when
 # applied to another, in that it produces output which looks correct and is
-# not. Values used in the original study are reported in the citation in
-# README.md.
+# not. The values the original study used will be reported in the
+# forthcoming manuscript; see the citation in README.md.
 #
 # Choose each one against your own data and record why.
 
@@ -40,8 +40,8 @@ dicom:
   non_ap_keywords: ["LATERAL", "LAT", "OBLIQUE", "OBL", "SWIMMERS", "ODONTOID", "OPEN MOUTH"]
 
 preprocessing:
-  # REQUIRED. Values used in the original study are reported in the citation
-  # in README.md.
+  # REQUIRED. The values the original study used will be reported in the
+  # forthcoming manuscript; see the citation in README.md.
   #
   # Percentile clip applied before CLAHE, and the CLAHE parameters themselves.
   # OpenCV's own documented defaults are a reasonable starting point; they are
@@ -81,8 +81,8 @@ view_filter:
   # it. Identify them from your own data; do not inherit a list.
   excluded_device_models: null          # e.g. [] or ["SOME MODEL"]
 
-  # REQUIRED. Values used in the original study are reported in the citation
-  # in README.md.
+  # REQUIRED. The values the original study used will be reported in the
+  # forthcoming manuscript; see the citation in README.md.
   #
   # How many clusters to fit, and the size images are preprocessed to before
   # the encoder's own resize. Both change what the clusters separate, so both

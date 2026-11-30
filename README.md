@@ -17,9 +17,9 @@ you train on them sees comparable input. It is a stripped, reusable
 extraction from a research codebase, rebuilt so it runs on anyone's data.
 
 This pipeline was developed for [the study cited below](#citation). **Model
-settings and results are reported there, and not here.** What this repository
-publishes is the pipeline: the code, the order of the steps, and the failure
-modes worth knowing about. Every size, threshold and schedule is a required
+settings and results are not in this repository; they will be reported in the
+forthcoming manuscript.** What this repository publishes is the pipeline: the
+code, the order of the steps, and the failure modes worth knowing about. Every size, threshold and schedule is a required
 field you fill in from your own data.
 
 ## What is here
@@ -88,9 +88,9 @@ set, reporting all the gaps at once.
 That is a deliberate inconvenience. A value tuned on one image population and
 inherited by another does not fail loudly - it produces confident output at an
 operating point nobody chose, on a model that may never have been able to
-represent the findings in the first place. The settings used in the original
-study are reported in the citation below; read them as one worked example,
-not as defaults.
+represent the findings in the first place. The settings the original study
+used will be reported in the forthcoming manuscript; read them as one worked
+example, not as defaults.
 
 The few values that are filled in are fixed by something other than a
 dataset: DINOv2's input size, the number of histogram bins, the random seeds
@@ -150,11 +150,9 @@ This pipeline was developed for:
 > Carotid Calcifications on Cervical Spine Radiographs Predicts Major Adverse
 > Cardiovascular Events.* RSNA 2026 (abstract).
 
-**Model settings and results are reported there.** If you want to know what
-image size, anchor sizes, crop geometry, schedule or operating point the
-original work used, that is the place to look; they are not in this
-repository, and the values you want are in any case the ones your own data
-supports.
+The abstract does not report the model settings. **Those will be reported in
+the forthcoming manuscript.** They are not in this repository, and the values
+you want are in any case the ones your own data supports.
 
 Please also cite the dataset or institution whose images you use.
 
