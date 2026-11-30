@@ -4,8 +4,6 @@ Tools for preparing cervical spine X-rays for carotid calcification
 detection: picking the usable front-on (AP) view from each study, and
 preprocessing images in a consistent, reversible way.
 
-This is the first release. Detection and segmentation will be added later.
-
 ## What's here
 
 | folder | what it does |
@@ -32,6 +30,18 @@ Fill in `config.yaml` before running anything. Fields set to `null` are
 required, and the loader lists any that are missing. There are no default
 settings, because the right values depend on your images.
 
+### What you need
+
+1. Collect your own cervical spine radiographs as DICOM files, and set
+   `paths.dicom_root` in `config.yaml`.
+2. Fit a reference histogram on your images with
+   `preprocessing.fit_reference_histogram`, and save it with
+   `save_reference_histogram` to the path in `paths.reference_histogram`.
+   Do this before running the view filter, which uses it.
+3. Fit cluster centroids on your images with `view_filter.fit_clusters`,
+   and save them with `save_centroids` to the path in
+   `paths.cluster_centroids`. The two folder READMEs show both steps in full.
+
 ## Typical workflow
 
 1. Fit a reference histogram from your images.
@@ -39,12 +49,6 @@ settings, because the right values depend on your images.
 3. Embed and cluster those images, look at the cluster previews, and list
    the clusters to keep in the config.
 4. Preprocess the kept images.
-
-## Not included
-
-No data, trained models or fitted files such as histograms and cluster
-centroids. These came from patient data, so you fit your own. No detection
-model or outcome analysis yet.
 
 ## Citation
 
