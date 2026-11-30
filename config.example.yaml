@@ -1,0 +1,103 @@
+# Example configuration for the carotid calcification toolkit.
+#
+# Copy to config.yaml and fill in. config.yaml is gitignored; this file is not,
+# so keep real paths, thresholds and cluster lists out of it.
+#
+#   cp config.example.yaml config.yaml
+#
+# Fields written as `null` are REQUIRED and deliberately have no default, in
+# the config or anywhere in the code. This repository publishes the pipeline,
+# not a set of settings: a value tuned on one image population is silent when
+# applied to another, in that it produces output which looks correct and is
+# not. Values used in the original study are reported in the citation in
+# README.md.
+#
+# Choose each one against your own data and record why.
+
+paths:
+  # Root of the DICOM tree. Either layout works; say which one below.
+  dicom_root: null                      # e.g. /data/cspine/dicoms
+
+  # Everything the toolkit writes goes here. Created if absent.
+  output_dir: null                      # e.g. /data/cspine/outputs
+
+  # Fitted artefacts. None are shipped with this repository: each is derived
+  # from a specific image set and means nothing applied to another one. The
+  # code that fits them writes to these same paths.
+  reference_histogram: null             # .npy, written by preprocessing.fit_reference_histogram
+  cluster_centroids: null               # .npz, written by view_filter.fit_clusters
+
+dicom:
+  # 'nested'  <root>/<patient>/<study>/<series>/<sop>.dcm
+  # 'flat'    <root>/<sop>.dcm
+  layout: nested
+
+  # Series-level view classification works off these two header fields. A
+  # series matching a non-AP keyword is rejected before the AP keywords are
+  # tried, so the rejection list wins ties. These are DICOM vocabulary rather
+  # than tuned values, so they are filled in; extend them for your archive.
+  ap_keywords: ["AP", "ANTERIOR", "FRONTAL"]
+  non_ap_keywords: ["LATERAL", "LAT", "OBLIQUE", "OBL", "SWIMMERS", "ODONTOID", "OPEN MOUTH"]
+
+preprocessing:
+  # REQUIRED. Values used in the original study are reported in the citation
+  # in README.md.
+  #
+  # Percentile clip applied before CLAHE, and the CLAHE parameters themselves.
+  # OpenCV's own documented defaults are a reasonable starting point; they are
+  # not written here, because a starting point presented as a default gets
+  # shipped unexamined.
+  clip_percentiles: null                # [low, high] percentiles
+  clahe_clip_limit: null                # float
+  clahe_tile_grid: null                 # [rows, columns]
+
+  # Border removal. The first pass trims the collimated margin, keeping pixels
+  # above this fraction of the image maximum.
+  border_removal_threshold_pct: null    # percent of the image maximum
+
+  # The second, tighter pass is DISABLED and should stay that way unless you
+  # have checked it against your own annotations: carotid calcifications sit
+  # at the collimated field margin, so a tighter crop can destroy lesions. Off
+  # is the safe state rather than a tuned value, so it is written here.
+  second_border_pass: false
+
+view_filter:
+  # REQUIRED. Which k-means clusters hold usable images.
+  #
+  # There is no transferable answer. Cluster indices come from one k-means fit
+  # and are arbitrary labels; index 4 in your fit has no relation to index 4 in
+  # anyone else's. Run `fit_clusters`, review the contact sheets it writes, and
+  # list the clusters YOUR review judged usable. Re-review after refitting, and
+  # re-review if the image population changes: a cluster can keep its index and
+  # change its contents.
+  keep_clusters: null                   # e.g. [1, 3, 6]
+
+  # REQUIRED. Device models to exclude regardless of cluster, matched against
+  # ManufacturerModelName. An empty list [] is a valid answer meaning "exclude
+  # nothing"; it must still be written out, so the decision is visible.
+  #
+  # Use this for devices whose output the pipeline cannot handle correctly,
+  # such as units that write inverted pixel data without a DICOM tag declaring
+  # it. Identify them from your own data; do not inherit a list.
+  excluded_device_models: null          # e.g. [] or ["SOME MODEL"]
+
+  # REQUIRED. Values used in the original study are reported in the citation
+  # in README.md.
+  #
+  # How many clusters to fit, and the size images are preprocessed to before
+  # the encoder's own resize. Both change what the clusters separate, so both
+  # invalidate a keep list when changed.
+  n_clusters: null                      # k for k-means
+  image_size: null                      # pixels, square
+  batch_size: null                      # as your GPU allows
+
+  # Fixed by the encoder rather than chosen: DINOv2 patch size 14, so the
+  # input side must be a multiple of 14, and 518 is the published default.
+  encoder_name: dinov2_vits14
+  encoder_input_size: 518
+
+  random_seed: 42
+  workers: 8
+
+runtime:
+  device: auto                          # 'auto', 'cpu', 'cuda', or 'cuda:N'
