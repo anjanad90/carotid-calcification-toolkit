@@ -45,6 +45,7 @@ __all__ = [
     "preprocess_image",
     "preprocess_pair",
     "preprocess_to_crop1",
+    "second_border_box",
 ]
 
 
@@ -193,6 +194,32 @@ def _content_box(
     return int(r0), int(r1), int(c0), int(c1)
 
 
+def second_border_box(
+    image: np.ndarray, threshold_pct: float = 15.0
+) -> Optional[Tuple[int, int, int, int]]:
+    """Box for the tighter second border crop, in the post-crop-1 frame.
+
+    Otsu plus a fixed floor, closed, then the largest connected component. Read
+    the warning in the module docstring before using this: on cervical spine
+    films a crop this tight removes lesions that sit at the collimated margin.
+
+    Exposed separately because the appearance-embedding path in
+    :mod:`view_filter` applies both crops. A path that replays the geometry
+    onto an annotation mask should apply only the first, since the second is
+    the one that can cut a lesion off. Two callers, one copy of the maths.
+    """
+    _, otsu = cv2.threshold(
+        image.astype(np.uint8), 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU
+    )
+    content = otsu.astype(bool) & (image > max(10, image.max() * 0.15))
+    content = ndimage.binary_closing(content, structure=np.ones((15, 15)), iterations=2)
+    labelled, count = ndimage.label(content)
+    if count > 0:
+        sizes = ndimage.sum(content, labelled, range(1, count + 1))
+        content = labelled == (int(np.argmax(sizes)) + 1)
+    return _content_box(content, image.shape, pad_fraction=0.10)
+
+
 # ---------------------------------------------------------------------------
 # Intensity + first crop (the shared prefix)
 # ---------------------------------------------------------------------------
@@ -263,18 +290,7 @@ def preprocess_image(
 
     crop2_box = None
     if settings.second_border_pass:
-        _, otsu = cv2.threshold(
-            image.astype(np.uint8), 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU
-        )
-        content = otsu.astype(bool) & (image > max(10, image.max() * 0.15))
-        content = ndimage.binary_closing(
-            content, structure=np.ones((15, 15)), iterations=2
-        )
-        labelled, count = ndimage.label(content)
-        if count > 0:
-            sizes = ndimage.sum(content, labelled, range(1, count + 1))
-            content = labelled == (int(np.argmax(sizes)) + 1)
-        crop2_box = _content_box(content, image.shape, pad_fraction=0.10)
+        crop2_box = second_border_box(image)
         image = _apply_box(image, crop2_box)
 
     shape_before_resize = tuple(int(v) for v in image.shape)

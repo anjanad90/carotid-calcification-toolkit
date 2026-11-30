@@ -26,6 +26,7 @@ from preprocessing.pipeline import (
     preprocess_image,
     preprocess_pair,
     preprocess_to_crop1,
+    second_border_box,
 )
 from preprocessing.reference import (
     fit_reference_histogram,
@@ -45,5 +46,6 @@ __all__ = [
     "preprocess_image",
     "preprocess_pair",
     "preprocess_to_crop1",
+    "second_border_box",
     "save_reference_histogram",
 ]

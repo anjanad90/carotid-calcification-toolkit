@@ -9,6 +9,16 @@ Neither stage decides on its own what to keep. Stage 2 produces clusters and
 contact sheets; a human reviews them and writes the keep list into the config.
 """
 
+from view_filter.encoding import (
+    assign_clusters,
+    contact_sheet,
+    embed_array,
+    encoder_input,
+    fit_clusters,
+    load_centroids,
+    load_encoder,
+    save_centroids,
+)
 from view_filter.headers import (
     AMBIGUOUS,
     AP,
@@ -20,8 +30,20 @@ from view_filter.headers import (
     select_ap_images,
 )
 
+from view_filter.keep import apply_keep_rule, keep_funnel
+
 __all__ = [
     "AMBIGUOUS",
+    "apply_keep_rule",
+    "assign_clusters",
+    "contact_sheet",
+    "embed_array",
+    "encoder_input",
+    "fit_clusters",
+    "keep_funnel",
+    "load_centroids",
+    "load_encoder",
+    "save_centroids",
     "AP",
     "HEADER_COLUMNS",
     "NON_AP",
