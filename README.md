@@ -146,8 +146,9 @@ here because they produce results that look right:
 
 This pipeline was developed for:
 
-> Dissanayaka A. *Opportunistic detection of carotid artery calcification on
-> cervical spine radiographs.* RSNA 2026 (abstract). Full citation to follow.
+> Dissanayaka A, Dapamede T, Malik J, et al. *Deep Learning Detection of
+> Carotid Calcifications on Cervical Spine Radiographs Predicts Major Adverse
+> Cardiovascular Events.* RSNA 2026 (abstract).
 
 **Model settings and results are reported there.** If you want to know what
 image size, anchor sizes, crop geometry, schedule or operating point the
