@@ -1,0 +1,31 @@
+# Pinned to the versions this toolkit was developed and tested against.
+# Only packages the toolkit imports are listed.
+#
+# torch and torchvision are listed without a build suffix. Install the build
+# that matches your CUDA version first (see https://pytorch.org), then run
+# `pip install -r requirements.txt`; pip will leave an already-satisfied pin
+# alone. The toolkit runs on CPU, slowly.
+
+# Core numerics and tables
+numpy==2.5.1
+pandas==3.0.3
+scipy==1.18.0
+
+# DICOM reading
+pydicom==3.0.2
+
+# Image operations: CLAHE, resizing, connected components, contact sheets.
+# The headless build avoids pulling in GUI libraries on a server.
+opencv-python-headless==5.0.0.93
+
+# DINOv2, via torch.hub
+torch==2.13.0
+
+# k-means for the view filter
+scikit-learn==1.9.0
+
+# Configuration
+PyYAML==6.0.3
+
+# Tests. These run on synthetic images and need no data and no network.
+pytest==9.1.1
