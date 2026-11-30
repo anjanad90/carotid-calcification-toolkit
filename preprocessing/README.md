@@ -94,7 +94,7 @@ quietly degrades a model trained against the old one. **If you refit, retrain.**
 ## Metrics
 
 `dice`, `iou` and `pixel_confusion` compare two masks that are already in the
-same frame. Two empty masks score Dice 0, not 1 — scoring an empty prediction
+same frame. Two empty masks score Dice 0, not 1: scoring an empty prediction
 against an empty truth as perfect inflates the mean over any set containing
 negatives. Decide how you want true negatives counted rather than inheriting
 that from a helper. Rates with a zero denominator come back as `nan` rather

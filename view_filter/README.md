@@ -26,7 +26,7 @@ quickly. It is also unreliable on its own. `ViewPosition` and
 `SeriesDescription` are often blank or wrong, and a film labelled AP is
 routinely a lateral or an open-mouth odontoid view.
 
-Stage 2 looks at the images. It does not classify them — it groups them by
+Stage 2 looks at the images. It does not classify them: it groups them by
 appearance and hands you contact sheets. **You** decide which groups are
 usable. That decision cannot be automated away, because clusters track vendor,
 exposure and collimation as well as view.
@@ -52,8 +52,8 @@ is a count.
 
 **One image per study is chosen by `(SeriesNumber, InstanceNumber,
 SOPInstanceUID)`, and that ordering is not incidental.** Selecting in
-filesystem order — what `rglob` hands you, and what is easy to write by
-accident — picks an arbitrary image, which on cervical spine series lands on
+filesystem order, which is what `rglob` hands you and what is easy to write
+by accident, picks an arbitrary image, which on cervical spine series lands on
 an odontoid or open-mouth view a large fraction of the time. Those show no
 carotid region at all. The UID tiebreak makes the choice reproducible instead
 of dependent on directory order.
@@ -134,8 +134,8 @@ decided = apply_keep_rule(
 print(keep_funnel(decided))
 ```
 
-Nothing is dropped. Four columns are added — `keep_cluster`,
-`is_excluded_device`, `exclude_reason`, `keep` — so the funnel is auditable
+Nothing is dropped. Four columns are added, `keep_cluster`,
+`is_excluded_device`, `exclude_reason` and `keep`, so the funnel is auditable
 and an exclusion can be reversed without recomputing anything. Each row gets
 exactly one reason, with the cluster rule taking precedence, so the reasons
 sum to the total.
@@ -148,8 +148,8 @@ you expected is cheap to catch here and expensive to catch after training.
 `excluded_device_models` is required and has no default; `[]` is a valid
 answer, but it has to be written down.
 
-It exists because some units write inverted pixel data — dark bone on a light
-background — while declaring otherwise, with no tag anywhere revealing it. A
+It exists because some units write inverted pixel data, dark bone on a light
+background, while declaring otherwise, with no tag anywhere revealing it. A
 model trained on normal films does not see those images correctly, and nothing
 raises.
 

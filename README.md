@@ -57,9 +57,9 @@ runs independently.
 | `tests/` | synthetic-image tests for every section |
 
 `preprocessing` is used by `view_filter` and is meant to be used by whatever
-comes after it. The two uses differ — the encoder path applies both border
+comes after it. The two uses differ: the encoder path applies both border
 crops and no CLAHE, a path that replays geometry onto a mask wants one crop
-and CLAHE — but both call the same functions, so they cannot drift apart.
+and CLAHE, but both call the same functions, so they cannot drift apart.
 
 ## What is deliberately not here
 
@@ -158,4 +158,4 @@ Please also cite the dataset or institution whose images you use.
 
 ## Licence
 
-Not yet chosen — see `LICENSE`. Until it is replaced, all rights are reserved.
+Not yet chosen. See `LICENSE`: until it is replaced, all rights are reserved.
