@@ -1,0 +1,75 @@
+# Nothing patient-derived belongs in this repository. The rules below are
+# deliberately broad: it is cheaper to force an explicit exception than to
+# discover a committed image in the history, where removing it needs a
+# rewrite and a force-push.
+
+# Imaging and tabular data, in any form
+*.dcm
+*.dicom
+*.nii
+*.nii.gz
+*.mha
+*.mhd
+*.csv
+*.tsv
+*.parquet
+*.feather
+*.xlsx
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.h5
+*.hdf5
+
+# Rendered images. A figure built from a radiograph is still a radiograph.
+*.png
+*.jpg
+*.jpeg
+*.tif
+*.tiff
+*.gif
+*.bmp
+*.webm
+*.mp4
+
+# Model weights. These are fitted on patient data and are not redistributable
+# on the same terms as the code. The same applies to clustering centroids and
+# reference histograms, which are fitted artefacts even though they are small.
+*.pth
+*.pt
+*.ckpt
+*.onnx
+*.safetensors
+*.bin
+
+# The real config. config.example.yaml carries placeholders and IS committed;
+# config.yaml carries real paths, cluster lists and thresholds and is not.
+config.yaml
+config.*.yaml
+!config.example.yaml
+
+# Run outputs: checkpoints, predictions, logs, figures.
+outputs/
+runs/
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# Editor and OS
+.DS_Store
+.idea/
+.vscode/
+
+# Build report written for review at the end of a build run. Deliberately
+# uncommitted: it records paths and judgement calls about the private source
+# repository, which is not what this repository is for.
+REVIEW.md
